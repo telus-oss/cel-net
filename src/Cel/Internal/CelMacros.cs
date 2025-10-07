@@ -85,7 +85,7 @@ public static class CelMacros
                 //check that we have fields.
                 if (conditionValue is CelNoSuchField celNoSuchField)
                 {
-                    throw new CelNoSuchFieldException(celNoSuchField.Message);
+                    throw new CelNoSuchFieldException(celNoSuchField);
                 }
 
                 if (conditionValue is bool conditionValueBool)
@@ -179,7 +179,7 @@ public static class CelMacros
                 //check that we have fields.
                 if (conditionValue is CelNoSuchField celNoSuchField)
                 {
-                    throw new CelNoSuchFieldException(celNoSuchField.Message);
+                    throw new CelNoSuchFieldException(celNoSuchField);
                 }
 
                 if (conditionValue is bool conditionValueBool)
@@ -257,7 +257,7 @@ public static class CelMacros
                 //check that we have fields.
                 if (conditionValue is CelNoSuchField celNoSuchField)
                 {
-                    throw new CelNoSuchFieldException(celNoSuchField.Message);
+                    throw new CelNoSuchFieldException(celNoSuchField);
                 }
 
                 if (conditionValue is bool conditionValueBool)
@@ -348,7 +348,7 @@ public static class CelMacros
             //check that we have fields.
             if (conditionValue is CelNoSuchField celNoSuchField)
             {
-                throw new CelNoSuchFieldException(celNoSuchField.Message);
+                throw new CelNoSuchFieldException(celNoSuchField);
             }
 
             if (conditionValue is bool conditionValueBool)

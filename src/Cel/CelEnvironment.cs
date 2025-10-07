@@ -141,7 +141,7 @@ public class CelEnvironment : ICelEnvironment
 
         if (result is CelNoSuchField celNoSuchField)
         {
-            throw new CelNoSuchFieldException(celNoSuchField.Message);
+            throw new CelNoSuchFieldException(celNoSuchField);
         }
 
         return result;

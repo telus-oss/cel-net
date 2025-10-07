@@ -111,7 +111,7 @@ public static class MessageHelpers
         var fieldDescriptor = message.Descriptor.FindFieldByName(fieldName);
         if (fieldDescriptor == null)
         {
-            throw new CelNoSuchFieldException($"Could not find field name '{fieldName}' in descriptor for type '{message.Descriptor.Name}'.");
+            throw new CelNoSuchFieldException($"Could not find field name '{fieldName}' in descriptor for type '{message.Descriptor.Name}'.", message, fieldName);
         }
 
         var value = fieldDescriptor.Accessor.GetValue(message);
@@ -208,7 +208,7 @@ public static class MessageHelpers
             var fieldDescriptor = message.Descriptor.FindFieldByName(fieldKeyValuePair.Key);
             if (fieldDescriptor == null)
             {
-                throw new CelNoSuchFieldException($"Could not find field name '{fieldKeyValuePair.Key}' in descriptor for type '{message.Descriptor.Name}'.");
+                throw new CelNoSuchFieldException($"Could not find field name '{fieldKeyValuePair.Key}' in descriptor for type '{message.Descriptor.Name}'.", message, fieldKeyValuePair.Key);
             }
 
             if (fieldDescriptor.IsMap)

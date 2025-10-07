@@ -21,5 +21,14 @@ internal class CelNoSuchField
         Message = message;
     }
 
+    public CelNoSuchField(string message, object? value, string? fieldName)
+    {
+        Message = message;
+        Value = value;
+        FieldName = fieldName;
+    }
+
     public string Message { get; }
+    public object? Value { get; set; }
+    public string? FieldName { get; set; }
 }

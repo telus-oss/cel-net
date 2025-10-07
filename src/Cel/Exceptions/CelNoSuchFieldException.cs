@@ -12,10 +12,26 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+using Cel.Internal;
+
 namespace Cel;
 
 public class CelNoSuchFieldException : CelException
 {
+    internal CelNoSuchFieldException(CelNoSuchField celNoSuchField) : base(celNoSuchField.Message)
+    {
+        Value = celNoSuchField.Value;
+        FieldName = celNoSuchField.FieldName;
+    }
     public CelNoSuchFieldException(string? message) : base(message) { }
     public CelNoSuchFieldException(string? message, Exception? innerException) : base(message, innerException) { }
+
+    public object? Value { get; set; }
+    public string? FieldName { get; set; }
+
+    public CelNoSuchFieldException(string? message, object? value, string? fieldName) : base(message)
+    {
+        Value = value;
+        FieldName = fieldName;
+    }
 }

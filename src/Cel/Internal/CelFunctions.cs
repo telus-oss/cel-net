@@ -12,12 +12,13 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-using System.Collections;
-using System.Collections.Concurrent;
 using Cel.Helpers;
 using Google.Protobuf;
 using Google.Protobuf.Reflection;
 using Google.Protobuf.WellKnownTypes;
+using System.Collections;
+using System.Collections.Concurrent;
+using System.Dynamic;
 using Enum = System.Enum;
 
 namespace Cel.Internal;
@@ -369,11 +370,30 @@ public static class CelFunctions
         }
 
         var value = args[0];
+        if (value == null)
+        {
+            return null;
+        }
+
         if (value is IMessage message)
         {
             value = MessageHelpers.UnwrapWellKnownMessage(message);
-        }
 
+            if (value is IMessage innerMessage)
+            {
+                var expando = new ExpandoObject();
+                var dictionary = (IDictionary<string, object?>)expando;
+
+                foreach (var fieldDescriptor in innerMessage.Descriptor.Fields.InDeclarationOrder())
+                {
+                    var fieldValue = fieldDescriptor.Accessor.GetValue(innerMessage);
+                    dictionary.Add(fieldDescriptor.Name, fieldValue);
+                }
+
+                return expando;
+            }
+        }
+        
         return value;
     }
 

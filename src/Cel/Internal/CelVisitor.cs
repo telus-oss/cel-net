@@ -199,12 +199,12 @@ internal class CelVisitor : CelBaseVisitor<CelExpressionDelegate>
             //check that we have fields.
             if (leftResult is CelNoSuchField celNoSuchFieldLeft)
             {
-                throw new CelNoSuchFieldException(celNoSuchFieldLeft.Message);
+                throw new CelNoSuchFieldException(celNoSuchFieldLeft);
             }
 
             if (rightResult is CelNoSuchField celNoSuchFieldRight)
             {
-                throw new CelNoSuchFieldException(celNoSuchFieldRight.Message);
+                throw new CelNoSuchFieldException(celNoSuchFieldRight);
             }
 
             if (context.op != null)
@@ -267,7 +267,7 @@ internal class CelVisitor : CelBaseVisitor<CelExpressionDelegate>
                     var conditionValue = Visit(conditions[i]).Invoke(tryGetVariable);
                     if (conditionValue is CelNoSuchField celNoSuchField)
                     {
-                        throw new CelNoSuchFieldException(celNoSuchField.Message);
+                        throw new CelNoSuchFieldException(celNoSuchField);
                     }
 
                     if (conditionValue is bool conditionValueBool)
@@ -360,7 +360,7 @@ internal class CelVisitor : CelBaseVisitor<CelExpressionDelegate>
                     //check that we have fields.
                     if (conditionValue is CelNoSuchField celNoSuchField)
                     {
-                        throw new CelNoSuchFieldException(celNoSuchField.Message);
+                        throw new CelNoSuchFieldException(celNoSuchField);
                     }
 
                     if (conditionValue is bool conditionValueBool)
@@ -1241,12 +1241,12 @@ internal class CelVisitor : CelBaseVisitor<CelExpressionDelegate>
             //check that we have fields.
             if (leftResult is CelNoSuchField celNoSuchFieldLeft)
             {
-                throw new CelNoSuchFieldException(celNoSuchFieldLeft.Message);
+                throw new CelNoSuchFieldException(celNoSuchFieldLeft);
             }
 
             if (rightResult is CelNoSuchField celNoSuchFieldRight)
             {
-                throw new CelNoSuchFieldException(celNoSuchFieldRight.Message);
+                throw new CelNoSuchFieldException(celNoSuchFieldRight);
             }
 
             if (context.op.Text == "in")
@@ -1332,7 +1332,7 @@ internal class CelVisitor : CelBaseVisitor<CelExpressionDelegate>
                 var enumValueDescriptor = enumDescriptor.FindValueByName(identifier);
                 if (enumValueDescriptor == null)
                 {
-                    throw new CelNoSuchFieldException($"Cannot find enum descriptor '{memberName}.{identifier}'.");
+                    throw new CelNoSuchFieldException($"Cannot find enum descriptor '{memberName}.{identifier}'.", enumDescriptor, identifier);
                 }
 
                 return enumValueDescriptor;
@@ -1374,7 +1374,7 @@ internal class CelVisitor : CelBaseVisitor<CelExpressionDelegate>
                     return value;
                 }
 
-                return new CelNoSuchField($"Cannot find overload to select field '{identifier}' in variable '{memberName}'.");
+                return new CelNoSuchField($"Cannot find overload to select field '{identifier}' in variable '{memberName}'.", member, identifier);
             }
 
             //we have a plain old CLR object that we want to get info for.

@@ -13,6 +13,7 @@
 // limitations under the License.
 
 using System.Collections;
+using System.Dynamic;
 using Cel.Helpers;
 using Google.Protobuf;
 using Google.Protobuf.Reflection;
@@ -187,6 +188,10 @@ public static class CompareFunctions
         {
             return EnumHelpers.CompareEnum(valueEnumValueDescriptor, otherValue);
         }
+        if (value is ExpandoObject valueExpandoObject && otherValue is ExpandoObject otherValueExpandoObject)
+        {
+            return AreExpandosEqual(valueExpandoObject, otherValueExpandoObject) ? 0 : -2;
+        }
 
         throw new CelNoSuchOverloadException($"Cannot compare type '{value?.GetType().FullName ?? "null"}' to '{otherValue?.GetType().FullName ?? "null"}'.");
     }
@@ -226,5 +231,36 @@ public static class CompareFunctions
         }
 
         throw new CelNoSuchOverloadException($"Cannot call contains function because type '{value?.GetType().FullName ?? "null"}' and type '{otherValue?.GetType().FullName ?? "null"}' are incompatible.");
+    }
+
+    public static bool AreExpandosEqual(ExpandoObject obj1, ExpandoObject obj2)
+    {
+        // Cast to IDictionary for easier property access
+        var dict1 = (IDictionary<string, object?>)obj1;
+        var dict2 = (IDictionary<string, object?>)obj2;
+
+        // Check if they have the same number of properties
+        if (dict1.Count != dict2.Count)
+        {
+            return false;
+        }
+
+        // Iterate through properties of the first ExpandoObject
+        foreach (var pair in dict1)
+        {
+            // Check if the property exists in the second ExpandoObject
+            if (!dict2.TryGetValue(pair.Key, out object? value2))
+            {
+                return false;
+            }
+
+            // Compare the values of the properties
+            if (!Equals(pair.Value, value2))
+            {
+                return false;
+            }
+        }
+
+        return true;
     }
 }
