@@ -1367,7 +1367,7 @@ internal class CelVisitor : CelBaseVisitor<CelExpressionDelegate>
                 return value;
             }
 
-            if (member is Dictionary<string, object> memberDict)
+            if (member is IDictionary<string, object> memberDict)
             {
                 if (memberDict.TryGetValue(identifier, out var value))
                 {
