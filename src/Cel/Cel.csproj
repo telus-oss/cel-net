@@ -7,10 +7,10 @@
         <Nullable>enable</Nullable>
         <LangVersion>11.0</LangVersion>
         <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
-        <Version>0.3.2</Version>
+        <Version>0.3.3</Version>
         <PackageId>Cel</PackageId>
         <Authors>TELUS</Authors>
-        <Copyright>Copyright 2023-2025 TELUS</Copyright>
+        <Copyright>Copyright 2023-2026 TELUS</Copyright>
         <Description>C# implementation of Google Common Expression Language (https://github.com/google/cel-spec)</Description>
         <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
         <PackageTags>CEL</PackageTags>
